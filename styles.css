@@ -970,17 +970,28 @@ a:hover {
 .pub-link-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 6px;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text-secondary);
+  color: #6b7280;
   font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
   cursor: pointer;
   transition: all 0.15s ease;
+}
+
+.pub-link-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .pub-link-btn {
+  color: #9ca3af;
 }
 
 .pub-link-btn:hover {
