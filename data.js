@@ -62,7 +62,7 @@ window.SITE_DATA = {
   ui: {
     zh: {
       brand: "任鹏",
-      pageTitle: "任鹏 | 个人学术主页",
+      pageTitle: "任鹏 | 个人主页",
       nav: [
         { id: "about", label: "首页" },
         { id: "publications", label: "发表论文", href: "publications.html" },
@@ -97,7 +97,7 @@ window.SITE_DATA = {
     },
     en: {
       brand: "Peng Ren",
-      pageTitle: "Peng Ren | Academic Homepage",
+      pageTitle: "Peng Ren | Homepage",
       nav: [
         { id: "about", label: "Home" },
         { id: "publications", label: "Publications", href: "publications.html" },
