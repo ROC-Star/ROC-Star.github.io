@@ -1,0 +1,329 @@
+(() => {
+  const data = window.SITE_DATA;
+  if (!data) return;
+
+  const ICONS = {
+    location: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    office: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M16 10h.01M8 10h.01M12 14h.01M16 14h.01M8 14h.01"/></svg>`,
+    email: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
+    scholar: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L5.5 13v4.2C5.5 19.3 8.4 21 12 21s6.5-1.7 6.5-3.8V13L12 16.5z"/></svg>`,
+    github: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`,
+    orcid: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3.2 14.5H7.2V9.2h1.6zm-.8-8.3a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm6.1 8.3h-3.4V9.2h3.4c2.4 0 3.7 1.5 3.7 3.65s-1.3 3.65-3.7 3.65zm-.1-5.8h-1.7v4.3h1.7c1.4 0 2.1-.8 2.1-2.15s-.7-2.15-2.1-2.15z"/></svg>`,
+    download: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`
+  };
+
+  const sectionIcons = {
+    about: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/><path d="M4.5 20.5v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    interests: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/><polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="#f59e0b" stroke="#0f766e" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+    news: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 9.5h4.5L19 4.5v15l-11.5-5H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 9.5v5M5 14.5l1.8 5h3.2l-1.8-5" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9.5c.8.8.8 4.2 0 5" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    publications: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 6.2C9.5 4.5 5.5 4.2 2.5 5.3v13.4c3-1.1 7-.8 9.5.9 2.5-1.7 6.5-2 9.5-.9V5.3c-3-1.1-7-.8-9.5.9Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.2v13.4" stroke="#1d4ed8" stroke-width="1.8"/><path d="M5.5 9.5h3.5M5.5 12.8h3.5M15 9.5h3.5M15 12.8h3.5" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    experience: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M2 9.5 12 4.5l10 5-10 5-10-5Z" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11.8v5.2c0 1.4 2.7 3 6 3s6-1.6 6-3v-5.2" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10v6" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round"/><circle cx="21" cy="17" r="1.3" fill="#f59e0b"/></svg>`,
+    awards: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8.5 13.8 6.5 21.5l5.5-2.6 5.5 2.6-2-7.7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9" r="5.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" fill="#f59e0b"/></svg>`,
+    service: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M11 20.5H5.5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1H14l4.5 4.5v3.5" fill="#d1fae5" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3.5V8h4.5" stroke="#059669" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12h4.5M8 15.5h2.5" stroke="#10b981" stroke-width="1.6" stroke-linecap="round"/><path d="m13.5 17.5 2.4 2.4 5.1-5.4" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  };
+
+  const calendarIcon = `<svg class="line-icon news-cal-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.7"/><path d="M3 9.5h18V7.5A2.5 2.5 0 0 0 18.5 5h-13A2.5 2.5 0 0 0 3 7.5v2Z" fill="#ef4444"/><path d="M3 9.5h18M8 3v3.5M16 3v3.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+  let currentLang = localStorage.getItem("academic_lang") || data.defaultLang || "zh";
+  if (currentLang !== "zh" && currentLang !== "en") currentLang = "zh";
+  let currentFilter = "all";
+
+  const $ = (id) => document.getElementById(id);
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("academic_theme", theme);
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("academic_theme");
+    if (saved === "dark" || saved === "light") {
+      setTheme(saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  }
+
+  function renderProfile(lang) {
+    const p = data.profile[lang];
+    $("profile-avatar").src = data.avatar;
+    $("profile-avatar").alt = p.name;
+    $("profile-name").textContent = p.name;
+    const nameSubEl = $("profile-name-sub");
+    nameSubEl.textContent = p.nameSub;
+    nameSubEl.hidden = !p.nameSub;
+    $("profile-role").textContent = p.role;
+    $("profile-affiliation").textContent = p.affiliation;
+
+    const metaEl = $("profile-meta");
+    const metaHtml = [
+      p.location ? `<div class="meta-item">${ICONS.location}<span>${p.location}</span></div>` : "",
+      p.office ? `<div class="meta-item">${ICONS.office}<span>${p.office}</span></div>` : "",
+      p.email ? `<div class="meta-item">${ICONS.email}<a href="mailto:${p.email}">${p.email}</a></div>` : ""
+    ].join("");
+    metaEl.innerHTML = metaHtml;
+    metaEl.hidden = !metaHtml;
+
+    const socialEl = $("social-links");
+    socialEl.innerHTML = p.socials
+      .map(
+        (s) =>
+          `<a class="social-link" href="${s.url}" ${
+            s.url.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener noreferrer"'
+          }>${ICONS[s.icon] || ""}<span>${s.label}</span></a>`
+      )
+      .join("");
+
+    const cvBtn = $("cv-btn");
+    cvBtn.style.display = p.cvUrl ? "" : "none";
+    cvBtn.href = p.cvUrl;
+    cvBtn.innerHTML = `${ICONS.download}<span>${p.cvLabel}</span>`;
+  }
+
+  function renderNavAndTitles(lang) {
+    const ui = data.ui[lang];
+    document.title = ui.pageTitle;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    $("nav-brand").textContent = ui.brand;
+
+    for (const id of ["news", "experience", "awards", "service"]) {
+      $(id).hidden = !data[id][lang].length;
+    }
+    $("nav-links").innerHTML = ui.nav
+      .filter(({ id }) => !$(id).hidden)
+      .map((item) => `<a class="nav-link" href="#${item.id}" data-section="${item.id}">${item.label}</a>`)
+      .join("");
+
+    for (const [id, iconHtml] of Object.entries(sectionIcons)) {
+      const heading = $("title-" + id);
+      heading.innerHTML = iconHtml;
+      heading.append(ui.titles[id]);
+    }
+    $("pub-note").textContent = ui.pubNote;
+    $("copy-bibtex-btn").textContent = ui.copyBtn;
+    $("footer").textContent = ui.footer;
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+  }
+
+  function renderAbout(lang) {
+    $("about-body").innerHTML = data.about[lang].map((p) => `<p>${p}</p>`).join("");
+    $("interest-tags").innerHTML = data.interests[lang]
+      .map((tag) => `<span class="tag">${tag}</span>`)
+      .join("");
+  }
+
+  function renderNews(lang) {
+    $("news-list").innerHTML = data.news[lang]
+      .map(
+        (n) =>
+          `<li class="news-item"><span class="news-date">${calendarIcon}${n.date}</span><span class="news-text">${n.text}</span></li>`
+      )
+      .join("");
+  }
+
+  function renderPubFilters(lang) {
+    const filters = data.ui[lang].filters.filter(({ key }) =>
+      data.publications.some((pub) => matchesFilter(pub, key))
+    );
+    const container = $("pub-filters");
+    container.innerHTML = filters
+      .map(
+        (f) =>
+          `<button type="button" class="filter-btn ${
+            currentFilter === f.key ? "active" : ""
+          }" data-filter="${f.key}">${f.label}</button>`
+      )
+      .join("");
+
+    container.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        renderPubFilters(currentLang);
+        renderPublications(currentLang);
+      });
+    });
+  }
+
+  function matchesFilter(pub, key) {
+    if (key === "all") return true;
+    if (key === "selected") return pub.selected;
+    return pub.type === key;
+  }
+
+  function renderPublications(lang) {
+    const filtered = data.publications.filter((pub) => matchesFilter(pub, currentFilter));
+
+    const listEl = $("pub-list");
+    listEl.innerHTML = filtered
+      .map((pub, idx) => {
+        const awardHtml =
+          pub.award && pub.award[lang]
+            ? `<span class="pub-award-badge">★ ${pub.award[lang]}</span>`
+            : "";
+        const linksHtml = pub.links
+          .map(
+            (l) =>
+              `<a class="pub-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`
+          )
+          .join("");
+        const bibBtn = pub.bibtex
+          ? `<button type="button" class="pub-link-btn bib-btn" data-idx="${data.publications.indexOf(
+              pub
+            )}">BibTeX</button>`
+          : "";
+
+        const illustration = lang === "zh" ? "论文主题示意图" : "Concept illustration";
+        const venueBadge = `<span class="venue-badge ${pub.type}">${pub.venueShort}</span>`;
+        const thumbnail = pub.thumbnail
+          ? `<div class="pub-thumb-wrap">
+               ${venueBadge}
+               <img class="pub-thumbnail" src="${pub.thumbnail}" width="320" height="200" loading="lazy" alt="${illustration}" title="${illustration}">
+             </div>`
+          : "";
+        const topRow = !pub.thumbnail || awardHtml
+          ? `<div class="pub-top">${!pub.thumbnail ? venueBadge : ""}${awardHtml}</div>`
+          : "";
+
+        return `
+          <article class="pub-item ${pub.selected ? "selected" : ""}">
+            <div class="pub-body">
+              ${thumbnail}
+              <div class="pub-details">
+                ${topRow}
+                <h3 class="pub-title">${pub.title}</h3>
+                ${pub.authors ? `<p class="pub-authors">${pub.authors}</p>` : ""}
+                <p class="pub-venue">${pub.venue}</p>
+                ${pub.note?.[lang] ? `<p class="pub-note-inline">${pub.note[lang]}</p>` : ""}
+                ${linksHtml || bibBtn ? `<div class="pub-links">${linksHtml}${bibBtn}</div>` : ""}
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    listEl.querySelectorAll(".bib-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pub = data.publications[Number(btn.dataset.idx)];
+        if (pub && pub.bibtex) openBibtexModal(pub.bibtex);
+      });
+    });
+  }
+
+  function renderExperience(lang) {
+    $("experience-list").innerHTML = data.experience[lang]
+      .map(
+        (item) => `
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <h3 class="timeline-role">${item.role}</h3>
+              <span class="timeline-period">${item.period}</span>
+            </div>
+            <p class="timeline-org">${item.org}</p>
+            <p class="timeline-desc">${item.desc}</p>
+          </div>`
+      )
+      .join("");
+  }
+
+  function renderAwards(lang) {
+    $("award-list").innerHTML = data.awards[lang]
+      .map(
+        (a) =>
+          `<li class="award-item"><span class="award-year">${a.year}</span><span class="award-text">${a.text}</span></li>`
+      )
+      .join("");
+  }
+
+  function renderService(lang) {
+    $("service-list").textContent = data.service[lang];
+  }
+
+  function openBibtexModal(bibtex) {
+    $("bibtex-code").textContent = bibtex;
+    $("copy-hint").textContent = "";
+    $("bibtex-modal").hidden = false;
+  }
+
+  function closeBibtexModal() {
+    $("bibtex-modal").hidden = true;
+  }
+
+  function setupEvents() {
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang === currentLang) return;
+        currentLang = nextLang;
+        localStorage.setItem("academic_lang", currentLang);
+        renderAll(currentLang);
+      });
+    });
+
+    $("theme-toggle").addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme");
+      setTheme(curr === "dark" ? "light" : "dark");
+    });
+
+    $("modal-close").addEventListener("click", closeBibtexModal);
+    $("bibtex-modal").addEventListener("click", (e) => {
+      if (e.target === $("bibtex-modal")) closeBibtexModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("bibtex-modal").hidden) closeBibtexModal();
+    });
+
+    $("copy-bibtex-btn").addEventListener("click", async () => {
+      const text = $("bibtex-code").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        $("copy-hint").textContent = data.ui[currentLang].copiedHint;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        $("copy-hint").textContent = data.ui[currentLang].copiedHint;
+      }
+    });
+
+    // Highlight active section in top navbar while scrolling
+    const topbar = document.querySelector(".topbar");
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const onScroll = () => {
+      if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 8);
+      const pos = window.scrollY + 120;
+      let activeId = sections[0]?.id || "";
+      for (const sec of sections) {
+        if (!sec.hidden && sec.offsetTop <= pos) activeId = sec.id;
+      }
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.classList.toggle("active", link.dataset.section === activeId);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function renderAll(lang) {
+    renderNavAndTitles(lang);
+    renderProfile(lang);
+    renderAbout(lang);
+    renderNews(lang);
+    renderPubFilters(lang);
+    renderPublications(lang);
+    renderExperience(lang);
+    renderAwards(lang);
+    renderService(lang);
+  }
+
+  initTheme();
+  renderAll(currentLang);
+  setupEvents();
+})();
