@@ -76,12 +76,13 @@
 
     const socialEl = $("social-links");
     socialEl.innerHTML = p.socials
-      .map(
-        (s) =>
-          `<a class="social-link" href="${s.url}" ${
-            s.url.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener noreferrer"'
-          }>${ICONS[s.icon] || ""}<span>${s.label}</span></a>`
-      )
+      .map((s) => {
+        const isMail = s.url.startsWith("mailto:");
+        const attrs = isMail
+          ? `title="${s.url.replace("mailto:", "")}"`
+          : 'target="_blank" rel="noopener noreferrer"';
+        return `<a class="social-link" href="${s.url}" ${attrs}>${ICONS[s.icon] || ""}<span>${s.label}</span></a>`;
+      })
       .join("");
 
     const cvBtn = $("cv-btn");

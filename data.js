@@ -36,7 +36,7 @@ window.SITE_DATA = {
         { icon: "github", label: "GitHub", url: "https://github.com/ROC-Star" },
         { icon: "scholar", label: "谷歌学术", url: "https://scholar.google.com/citations?user=YOUR_ID" },
         { icon: "orcid", label: "ORCID", url: "https://orcid.org/0000-0000-0000-0000" },
-        { icon: "email", label: "renpeng24@mails.jlu.edu.cn", url: "mailto:renpeng24@mails.jlu.edu.cn" }
+        { icon: "email", label: "Email", url: "mailto:renpeng24@mails.jlu.edu.cn" }
       ]
     },
     en: {
@@ -53,7 +53,7 @@ window.SITE_DATA = {
         { icon: "github", label: "GitHub", url: "https://github.com/ROC-Star" },
         { icon: "scholar", label: "Google Scholar", url: "https://scholar.google.com/citations?user=YOUR_ID" },
         { icon: "orcid", label: "ORCID", url: "https://orcid.org/0000-0000-0000-0000" },
-        { icon: "email", label: "renpeng24@mails.jlu.edu.cn", url: "mailto:renpeng24@mails.jlu.edu.cn" }
+        { icon: "email", label: "Email", url: "mailto:renpeng24@mails.jlu.edu.cn" }
       ]
     }
   },
