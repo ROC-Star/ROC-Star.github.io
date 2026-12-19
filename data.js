@@ -60,15 +60,18 @@ window.SITE_DATA = {
       nav: [
         { id: "about", label: "首页" },
         { id: "news", label: "动态" },
-        { id: "publications", label: "发表论文" },
+        { id: "publications", label: "发表论文", href: "publications.html" },
         { id: "experience", label: "教育与经历" },
         { id: "awards", label: "荣誉奖项" },
         { id: "service", label: "学术服务" }
       ],
+      pubPageTitle: "发表论文 | 任鹏",
+      allPubsLink: "查看全部论文 →",
       titles: {
         about: "关于我",
         interests: "研究方向",
         news: "最新动态",
+        selectedWork: "代表性工作",
         publications: "发表论文",
         experience: "教育与经历",
         awards: "荣誉奖项",
@@ -92,15 +95,18 @@ window.SITE_DATA = {
       nav: [
         { id: "about", label: "Home" },
         { id: "news", label: "News" },
-        { id: "publications", label: "Publications" },
+        { id: "publications", label: "Publications", href: "publications.html" },
         { id: "experience", label: "Experience" },
         { id: "awards", label: "Awards" },
         { id: "service", label: "Service" }
       ],
+      pubPageTitle: "Publications | Peng Ren",
+      allPubsLink: "View all publications →",
       titles: {
         about: "About Me",
         interests: "Research Interests",
         news: "News",
+        selectedWork: "Selected Work",
         publications: "Publications",
         experience: "Education & Experience",
         awards: "Honors & Awards",
@@ -157,6 +163,7 @@ window.SITE_DATA = {
   publications: [
     {
       type: "journal",
+      selected: true,
       venueShort: "IEEE TMM 2026",
       thumbnail: "assets/publications/depth-fusion.svg",
       title: "Depth-assisted Camouflaged Object Segmentation via Frequency-domain Fusion and High-order Interaction",
@@ -168,6 +175,7 @@ window.SITE_DATA = {
     },
     {
       type: "conference",
+      selected: true,
       venueShort: "CVPR 2026",
       thumbnail: "assets/publications/object-binding.svg",
       title: "Training-Free Open-Vocabulary Camouflaged Object Segmentation via Fine-Grained Object Binding and Adaptive Hybrid Prompt",
@@ -179,6 +187,7 @@ window.SITE_DATA = {
     },
     {
       type: "journal",
+      selected: true,
       venueShort: "IEEE TMM 2026",
       thumbnail: "assets/publications/dual-cues.svg",
       title: "Accurate Camouflaged Object Segmentation via Dual-Structural Cues Collaborative Learning",
@@ -201,6 +210,7 @@ window.SITE_DATA = {
     },
     {
       type: "conference",
+      selected: true,
       venueShort: "ICCV 2025",
       thumbnail: "assets/publications/semantic-alignment.svg",
       title: "Seeing the Unseen: A Semantic Alignment and Context-Aware Prompt Framework for Open-Vocabulary Camouflaged Object Segmentation",
@@ -223,6 +233,7 @@ window.SITE_DATA = {
     },
     {
       type: "journal",
+      selected: true,
       venueShort: "IEEE TMM 2024",
       thumbnail: "assets/publications/catnet.svg",
       title: "CATNet: A Cascaded and Aggregated Transformer Network for RGB-D Salient Object Detection",
@@ -236,6 +247,7 @@ window.SITE_DATA = {
     },
     {
       type: "journal",
+      selected: true,
       venueShort: "KBS 2024",
       thumbnail: "assets/publications/magnet.svg",
       title: "MAGNet: Multi-Scale Awareness and Global Fusion Network for RGB-D Salient Object Detection",

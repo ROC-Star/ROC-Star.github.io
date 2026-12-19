@@ -486,6 +486,18 @@ a:hover {
   border: none;
 }
 
+.section-more-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.section-more-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 .subsection-title {
   display: flex;
   align-items: center;

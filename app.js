@@ -29,6 +29,7 @@
   let currentLang = localStorage.getItem("academic_lang") || data.defaultLang || "zh";
   if (currentLang !== "zh" && currentLang !== "en") currentLang = "zh";
   let currentFilter = "all";
+  const isPubPage = document.body.dataset.page === "publications";
 
   const $ = (id) => document.getElementById(id);
 
@@ -86,28 +87,44 @@
 
   function renderNavAndTitles(lang) {
     const ui = data.ui[lang];
-    document.title = ui.pageTitle;
+    document.title = isPubPage ? ui.pubPageTitle || ui.pageTitle : ui.pageTitle;
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     const navBrand = $("nav-brand");
     if (navBrand) navBrand.textContent = ui.brand;
 
     for (const id of ["news", "experience", "awards", "service"]) {
-      $(id).hidden = !data[id][lang].length;
+      const secEl = $(id);
+      if (secEl) secEl.hidden = !data[id][lang].length;
     }
     $("nav-links").innerHTML = ui.nav
-      .filter(({ id }) => !$(id).hidden)
-      .map((item) => `<a class="nav-link" href="#${item.id}" data-section="${item.id}">${item.label}</a>`)
+      .filter(({ id }) => id === "about" || id === "publications" || (data[id] && data[id][lang].length))
+      .map((item) => {
+        const href = item.href
+          ? item.href
+          : isPubPage
+            ? item.id === "about"
+              ? "index.html"
+              : `index.html#${item.id}`
+            : `#${item.id}`;
+        const activeClass = isPubPage && item.id === "publications" ? " active" : "";
+        return `<a class="nav-link${activeClass}" href="${href}" data-section="${item.id}">${item.label}</a>`;
+      })
       .join("");
 
     for (const [id, iconHtml] of Object.entries(sectionIcons)) {
       const heading = $("title-" + id);
       if (!heading) continue;
       heading.innerHTML = iconHtml;
-      heading.append(ui.titles[id]);
+      const titleText = id === "publications" && !isPubPage ? ui.titles.selectedWork : ui.titles[id];
+      heading.append(titleText);
     }
+    const allPubsLink = $("all-pubs-link");
+    if (allPubsLink) allPubsLink.textContent = ui.allPubsLink || "";
     const pubNoteEl = $("pub-note");
-    pubNoteEl.textContent = ui.pubNote || "";
-    pubNoteEl.hidden = !ui.pubNote;
+    if (pubNoteEl) {
+      pubNoteEl.textContent = ui.pubNote || "";
+      pubNoteEl.hidden = !ui.pubNote;
+    }
     $("copy-bibtex-btn").textContent = ui.copyBtn;
     $("footer").textContent = ui.footer;
 
@@ -117,14 +134,20 @@
   }
 
   function renderAbout(lang) {
-    $("about-body").innerHTML = data.about[lang].map((p) => `<p>${p}</p>`).join("");
-    $("interest-tags").innerHTML = data.interests[lang]
-      .map((tag) => `<span class="tag">${tag}</span>`)
-      .join("");
+    const aboutEl = $("about-body");
+    if (aboutEl) aboutEl.innerHTML = data.about[lang].map((p) => `<p>${p}</p>`).join("");
+    const tagsEl = $("interest-tags");
+    if (tagsEl) {
+      tagsEl.innerHTML = data.interests[lang]
+        .map((tag) => `<span class="tag">${tag}</span>`)
+        .join("");
+    }
   }
 
   function renderNews(lang) {
-    $("news-list").innerHTML = data.news[lang]
+    const newsEl = $("news-list");
+    if (!newsEl) return;
+    newsEl.innerHTML = data.news[lang]
       .map(
         (n) =>
           `<li class="news-item"><span class="news-date">${n.date}</span><span class="news-text">${n.text}</span></li>`
@@ -133,10 +156,11 @@
   }
 
   function renderPubFilters(lang) {
+    const container = $("pub-filters");
+    if (!container) return;
     const filters = data.ui[lang].filters.filter(({ key }) =>
       data.publications.some((pub) => matchesFilter(pub, key))
     );
-    const container = $("pub-filters");
     container.innerHTML = filters
       .map(
         (f) =>
@@ -162,9 +186,12 @@
   }
 
   function renderPublications(lang) {
-    const filtered = data.publications.filter((pub) => matchesFilter(pub, currentFilter));
-
     const listEl = $("pub-list");
+    if (!listEl) return;
+    const filtered = isPubPage
+      ? data.publications.filter((pub) => matchesFilter(pub, currentFilter))
+      : data.publications.filter((pub) => pub.selected);
+
     listEl.innerHTML = filtered
       .map((pub, idx) => {
         const awardHtml =
@@ -202,7 +229,7 @@
           : "";
 
         return `
-          <article class="pub-item ${pub.selected ? "selected" : ""}">
+          <article class="pub-item">
             <div class="pub-body">
               ${thumbnail}
               <div class="pub-details">
@@ -227,7 +254,9 @@
   }
 
   function renderExperience(lang) {
-    $("experience-list").innerHTML = data.experience[lang]
+    const el = $("experience-list");
+    if (!el) return;
+    el.innerHTML = data.experience[lang]
       .map(
         (item) => `
           <div class="timeline-item">
@@ -243,7 +272,9 @@
   }
 
   function renderAwards(lang) {
-    $("award-list").innerHTML = data.awards[lang]
+    const el = $("award-list");
+    if (!el) return;
+    el.innerHTML = data.awards[lang]
       .map(
         (a) =>
           `<li class="award-item"><span class="award-year">${a.year}</span><span class="award-text">${a.text}</span></li>`
@@ -252,7 +283,9 @@
   }
 
   function renderService(lang) {
-    $("service-list").textContent = data.service[lang];
+    const el = $("service-list");
+    if (!el) return;
+    el.textContent = data.service[lang];
   }
 
   function openBibtexModal(bibtex) {
@@ -310,10 +343,16 @@
     const sections = Array.from(document.querySelectorAll("main section[id]"));
     const onScroll = () => {
       if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 8);
+      if (isPubPage) {
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.toggle("active", link.dataset.section === "publications");
+        });
+        return;
+      }
       const pos = window.scrollY + 120;
       let activeId = sections[0]?.id || "";
       for (const sec of sections) {
-        if (!sec.hidden && sec.offsetTop <= pos) activeId = sec.id;
+        if (!sec.hidden && sec.id !== "publications" && sec.offsetTop <= pos) activeId = sec.id;
       }
       document.querySelectorAll(".nav-link").forEach((link) => {
         link.classList.toggle("active", link.dataset.section === activeId);
