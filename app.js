@@ -476,17 +476,31 @@
 
     container.innerHTML = `
       <div class="visitor-stats">
-        <span class="visitor-stat"><span id="visitor-pv-label"></span> <strong id="busuanzi_value_site_pv">--</strong></span>
+        <span class="visitor-stat" id="visitor-pv-wrap">
+          <svg class="visitor-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <strong id="busuanzi_value_site_pv">--</strong>
+        </span>
         <span class="visitor-sep">·</span>
-        <span class="visitor-stat"><span id="visitor-uv-label"></span> <strong id="busuanzi_value_site_uv">--</strong></span>
+        <span class="visitor-stat" id="visitor-uv-wrap">
+          <svg class="visitor-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <strong id="busuanzi_value_site_uv">--</strong>
+        </span>
       </div>`;
   }
 
   function updateVisitorLabels(lang) {
-    const pvLabel = $("visitor-pv-label");
-    const uvLabel = $("visitor-uv-label");
-    if (pvLabel) pvLabel.textContent = lang === "zh" ? "访问量" : "Views";
-    if (uvLabel) uvLabel.textContent = lang === "zh" ? "访客" : "Visitors";
+    const pvWrap = $("visitor-pv-wrap");
+    const uvWrap = $("visitor-uv-wrap");
+    if (pvWrap) pvWrap.title = lang === "zh" ? "总访问量" : "Views";
+    if (uvWrap) uvWrap.title = lang === "zh" ? "访客数" : "Visitors";
   }
 
   function renderAll(lang) {
