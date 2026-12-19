@@ -72,7 +72,7 @@ window.SITE_DATA = {
         awards: "荣誉奖项",
         service: "学术服务"
       },
-      pubNote: "已发表 8 篇论文，以下列出其中 6 篇。",
+      pubNote: "已发表 8 篇论文，以下列出全部 8 篇。",
       filters: [
         { key: "all", label: "全部" },
         { key: "selected", label: "代表作" },
@@ -104,7 +104,7 @@ window.SITE_DATA = {
         awards: "Honors & Awards",
         service: "Academic Service"
       },
-      pubNote: "6 of 8 published papers are listed below.",
+      pubNote: "All 8 published papers are listed below.",
       filters: [
         { key: "all", label: "All" },
         { key: "selected", label: "Selected" },
@@ -212,6 +212,32 @@ window.SITE_DATA = {
       thumbnail: "assets/publications/rgbd-saliency.svg",
       title: "Bio-inspired Two-stage Network for Efficient RGB-D Salient Object Detection",
       venue: "Neural Networks, 2025, 185: 107244–107258.",
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
+    },
+    {
+      type: "journal",
+      venueShort: "IEEE TMM 2024",
+      thumbnail: "assets/publications/catnet.svg",
+      title: "CATNet: A Cascaded and Aggregated Transformer Network for RGB-D Salient Object Detection",
+      venue: "IEEE Transactions on Multimedia, 2024, 26: 2249–2262.",
+      hot: true,
+      award: { zh: "ESI 热点论文", en: "ESI Hot Paper" },
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
+    },
+    {
+      type: "journal",
+      venueShort: "KBS 2024",
+      thumbnail: "assets/publications/magnet.svg",
+      title: "MAGNet: Multi-Scale Awareness and Global Fusion Network for RGB-D Salient Object Detection",
+      venue: "Knowledge-Based Systems, 2024, 299: 112126.",
+      hot: true,
+      award: { zh: "ESI 热点论文", en: "ESI Hot Paper" },
       links: [
         { icon: "pdf", label: "PDF", url: "#" },
         { icon: "code", label: "Code", url: "#" }

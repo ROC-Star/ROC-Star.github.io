@@ -11,6 +11,7 @@
     orcid: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3.2 14.5H7.2V9.2h1.6zm-.8-8.3a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm6.1 8.3h-3.4V9.2h3.4c2.4 0 3.7 1.5 3.7 3.65s-1.3 3.65-3.7 3.65zm-.1-5.8h-1.7v4.3h1.7c1.4 0 2.1-.8 2.1-2.15s-.7-2.15-2.1-2.15z"/></svg>`,
     pdf: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M14 2H6.5A1.5 1.5 0 0 0 5 3.5v17A1.5 1.5 0 0 0 6.5 22h11a1.5 1.5 0 0 0 1.5-1.5V7.5L14 2Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5.5h5" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h4.5" stroke="#b91c1c" stroke-width="1.7" stroke-linecap="round"/></svg>`,
     code: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none"><rect x="2" y="3.5" width="20" height="17" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.7"/><polyline points="9 9 6 12 9 15" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="15 9 18 12 15 15" stroke="#2563eb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><line x1="13.2" y1="8.5" x2="10.8" y2="15.5" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    flame: `<svg class="flame-icon" viewBox="0 0 24 24" width="13.5" height="13.5" fill="none"><path d="M12.3 2.2c.6 3.1-1.4 5.2-2.6 6.8-1 1.4-1.4 2.5-1.1 3.7-1.1-.8-1.7-2-1.7-3.4-2.2 1.8-3.4 4.3-3.4 6.7 0 4.2 3.5 7 8.5 7 4.7 0 8.5-3.2 8.5-7.8 0-3.5-2.1-6.7-4.7-9.1-.3 1.5-1 2.6-2 3.4.6-2.5-.1-5.2-1.5-7.3Z" fill="#f97316" stroke="#dc2626" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 20.6c-2.2 0-3.8-1.4-3.8-3.4 0-1.6 1.1-3 2.5-4.1.2 1.1.9 1.9 1.8 2.2-.2-1.3.3-2.5 1.1-3.4 1.3 1.4 2.2 3.1 2.2 5 0 2.2-1.6 3.7-3.8 3.7Z" fill="#fde047"/></svg>`,
     download: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`
   };
 
@@ -165,7 +166,9 @@
       .map((pub, idx) => {
         const awardHtml =
           pub.award && pub.award[lang]
-            ? `<span class="pub-award-badge">★ ${pub.award[lang]}</span>`
+            ? pub.hot
+              ? `<span class="pub-award-badge hot">${ICONS.flame}<span>${pub.award[lang]}</span></span>`
+              : `<span class="pub-award-badge">★ ${pub.award[lang]}</span>`
             : "";
         const linksHtml = pub.links
           .map((l) => {
