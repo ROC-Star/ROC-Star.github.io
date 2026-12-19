@@ -455,10 +455,11 @@ a:hover {
 }
 
 .line-icon {
-  width: 1.08em;
-  height: 1.08em;
-  margin-right: 0.42em;
-  vertical-align: -0.17em;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
 }
 
 .news-cal-icon {
@@ -486,12 +487,18 @@ a:hover {
 }
 
 .subsection-title {
+  display: flex;
+  align-items: center;
   margin: 0 0 10px;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.subsection-title .line-icon {
+  vertical-align: middle;
 }
 
 /* About */
