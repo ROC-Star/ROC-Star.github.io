@@ -16,6 +16,7 @@
   };
 
   const sectionIcons = {
+    about: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/><path d="M4.5 20.5v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/></svg>`,
     interests: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/><polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="#f59e0b" stroke="#0f766e" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
     news: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 9.5h4.5L19 4.5v15l-11.5-5H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 9.5v5M5 14.5l1.8 5h3.2l-1.8-5" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9.5c.8.8.8 4.2 0 5" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg>`,
     publications: `<svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 6.2C9.5 4.5 5.5 4.2 2.5 5.3v13.4c3-1.1 7-.8 9.5.9 2.5-1.7 6.5-2 9.5-.9V5.3c-3-1.1-7-.8-9.5.9Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.2v13.4" stroke="#1d4ed8" stroke-width="1.8"/><path d="M5.5 9.5h3.5M5.5 12.8h3.5M15 9.5h3.5M15 12.8h3.5" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/></svg>`,
@@ -359,7 +360,13 @@
       const pos = window.scrollY + 120;
       let activeId = sections[0]?.id || "";
       for (const sec of sections) {
-        if (!sec.hidden && sec.id !== "publications" && sec.id !== "experience" && sec.offsetTop <= pos) {
+        if (
+          !sec.hidden &&
+          sec.id !== "news" &&
+          sec.id !== "publications" &&
+          sec.id !== "experience" &&
+          sec.offsetTop <= pos
+        ) {
           activeId = sec.id;
         }
       }

@@ -59,7 +59,6 @@ window.SITE_DATA = {
       pageTitle: "任鹏 | 个人学术主页",
       nav: [
         { id: "about", label: "首页" },
-        { id: "news", label: "动态" },
         { id: "publications", label: "发表论文", href: "publications.html" },
         { id: "experience", label: "教育与经历", href: "experience.html" },
         { id: "awards", label: "荣誉奖项" },
@@ -69,7 +68,7 @@ window.SITE_DATA = {
       expPageTitle: "教育与经历 | 任鹏",
       allPubsLink: "查看全部论文 →",
       titles: {
-        about: "关于我",
+        about: "个人简介",
         interests: "研究方向",
         news: "最新动态",
         selectedWork: "代表性工作",
@@ -95,7 +94,6 @@ window.SITE_DATA = {
       pageTitle: "Peng Ren | Academic Homepage",
       nav: [
         { id: "about", label: "Home" },
-        { id: "news", label: "News" },
         { id: "publications", label: "Publications", href: "publications.html" },
         { id: "experience", label: "Experience", href: "experience.html" },
         { id: "awards", label: "Awards" },
@@ -105,7 +103,7 @@ window.SITE_DATA = {
       expPageTitle: "Experience | Peng Ren",
       allPubsLink: "View all publications →",
       titles: {
-        about: "About Me",
+        about: "Bio",
         interests: "Research Interests",
         news: "News",
         selectedWork: "Selected Work",
