@@ -152,7 +152,7 @@ window.SITE_DATA = {
       { date: "2026", text: "🎉 两篇论文被 <strong>IEEE TMM 2026</strong> 录用。" },
       { date: "2025", text: "🎉 一篇论文被 <strong>ICCV 2025</strong> 录用。" },
       { date: "2025", text: "🎉 两篇论文分别被 <strong>Knowledge-Based Systems</strong> 和 <strong>Neural Networks</strong> 录用。" },
-      { date: "2024", text: "🎉 两篇论文分别被 <strong>IEEE TMM</strong> 和 <strong>Knowledge-Based Systems</strong> 录用（均入选 ESI 热点论文）。" }
+      { date: "2024", text: "🎉 两篇论文分别被 <strong>IEEE TMM</strong> 和 <strong>Knowledge-Based Systems</strong> 录用（均入选 ESI 高被引论文）。" }
     ],
     en: [
       { date: "2026", text: "🎉 Awarded the <strong>National Scholarship for Ph.D. Students</strong>." },
@@ -162,7 +162,7 @@ window.SITE_DATA = {
       { date: "2026", text: "🎉 Two papers are accepted by <strong>IEEE TMM 2026</strong>." },
       { date: "2025", text: "🎉 One paper is accepted by <strong>ICCV 2025</strong>." },
       { date: "2025", text: "🎉 Two papers are accepted by <strong>Knowledge-Based Systems</strong> and <strong>Neural Networks</strong>." },
-      { date: "2024", text: "🎉 Two papers are accepted by <strong>IEEE TMM</strong> and <strong>Knowledge-Based Systems</strong> (both selected as ESI Hot Papers)." }
+      { date: "2024", text: "🎉 Two papers are accepted by <strong>IEEE TMM</strong> and <strong>Knowledge-Based Systems</strong> (both selected as ESI Highly Cited Papers)." }
     ]
   },
 
@@ -244,7 +244,7 @@ window.SITE_DATA = {
       title: "CATNet: A Cascaded and Aggregated Transformer Network for RGB-D Salient Object Detection",
       venue: "IEEE Transactions on Multimedia, 2024, 26: 2249–2262.",
       hot: true,
-      award: { zh: "ESI 热点论文", en: "ESI Hot Paper" },
+      award: { zh: "ESI 高被引论文", en: "ESI Highly Cited Paper" },
       links: [
         { icon: "pdf", label: "PDF", url: "#" },
         { icon: "code", label: "Code", url: "#" }
@@ -257,7 +257,7 @@ window.SITE_DATA = {
       title: "MAGNet: Multi-Scale Awareness and Global Fusion Network for RGB-D Salient Object Detection",
       venue: "Knowledge-Based Systems, 2024, 299: 112126.",
       hot: true,
-      award: { zh: "ESI 热点论文", en: "ESI Hot Paper" },
+      award: { zh: "ESI 高被引论文", en: "ESI Highly Cited Paper" },
       links: [
         { icon: "pdf", label: "PDF", url: "#" },
         { icon: "code", label: "Code", url: "#" }
