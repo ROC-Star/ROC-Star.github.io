@@ -431,6 +431,53 @@ a:hover {
   transform: translateY(-1px);
 }
 
+/* Visitor Globe Widget */
+.visitor-widget {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.visitor-globe-box {
+  width: 136px;
+  height: 136px;
+}
+
+.visitor-globe-canvas {
+  width: 136px;
+  height: 136px;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.visitor-globe-canvas:active {
+  cursor: grabbing;
+}
+
+.visitor-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.visitor-stats strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.visitor-sep {
+  opacity: 0.5;
+}
+
 /* ---------------- Right Content ---------------- */
 .content {
   display: flex;
@@ -1105,6 +1152,10 @@ a:hover {
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px 18px;
+  }
+
+  .visitor-widget {
+    align-items: center;
   }
 
   .profile-meta {

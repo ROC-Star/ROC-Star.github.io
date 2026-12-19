@@ -378,9 +378,222 @@
     onScroll();
   }
 
+  let globeInitialized = false;
+
+  function initVisitorGlobe() {
+    if (globeInitialized) return;
+    const container = $("visitor-widget");
+    if (!container) return;
+    globeInitialized = true;
+
+    const cmId = data.visitorGlobe?.clustrmapsId?.trim();
+    if (cmId) {
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.id = "clstr_globe";
+      script.src = `https://clustrmaps.com/globe.js?d=${encodeURIComponent(cmId)}`;
+      container.appendChild(script);
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="visitor-globe-box">
+        <canvas class="visitor-globe-canvas" id="visitor-globe-canvas" width="272" height="272" aria-label="Visitor Globe"></canvas>
+      </div>
+      <div class="visitor-stats">
+        <span class="visitor-stat"><span id="visitor-pv-label"></span> <strong id="busuanzi_value_site_pv">--</strong></span>
+        <span class="visitor-sep">·</span>
+        <span class="visitor-stat"><span id="visitor-uv-label"></span> <strong id="busuanzi_value_site_uv">--</strong></span>
+      </div>`;
+
+    const canvas = $("visitor-globe-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+
+    // Simplified world landmass clusters (lat, lon) + pulsing academic hub markers
+    const landClusters = [
+      // Asia & China
+      [44, 125], [40, 116], [31, 121], [23, 113], [35, 104], [36, 139], [37, 127],
+      [28, 77], [19, 73], [1, 104], [14, 101], [56, 93], [60, 115], [52, 105], [48, 88],
+      // Europe
+      [51, 0], [49, 2], [52, 13], [47, 8], [41, 12], [40, -4], [59, 18], [55, 37], [52, 21],
+      // North America
+      [37, -122], [34, -118], [40, -74], [42, -71], [41, -88], [49, -123], [45, -75], [30, -97], [19, -99], [55, -105],
+      // South America
+      [-23, -46], [-34, -58], [-12, -77], [4, -74], [-3, -60], [-15, -48],
+      // Africa & Oceania
+      [30, 31], [-1, 37], [-26, 28], [6, 3], [33, -7], [-34, 151], [-37, 145], [-27, 153], [-32, 116], [-37, 175]
+    ];
+    const hubs = [
+      [43.8, 125.3], // Changchun (JLU)
+      [39.9, 116.4], // Beijing
+      [31.2, 121.5], // Shanghai
+      [37.4, -122.1], // Bay Area
+      [51.5, -0.1], // London
+      [1.3, 103.8], // Singapore
+      [35.7, 139.7] // Tokyo
+    ];
+
+    // Dense surface points around land clusters for a crisp dotted globe
+    const dots = [];
+    landClusters.forEach(([lat, lon], idx) => {
+      dots.push([lat, lon]);
+      for (let k = 0; k < 4; k++) {
+        const a = (idx * 1.7 + k * 1.57);
+        dots.push([lat + Math.sin(a) * 5.2, lon + Math.cos(a) * 7.5]);
+      }
+    });
+
+    let rot = -2.1; // Start facing East Asia / China
+    let dragging = false;
+    let lastX = 0;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      rot += (e.clientX - lastX) * 0.012;
+      lastX = e.clientX;
+    });
+    const endDrag = () => {
+      dragging = false;
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    function project(latDeg, lonDeg, r, cx, cy, angle) {
+      const lat = (latDeg * Math.PI) / 180;
+      const lon = (lonDeg * Math.PI) / 180 + angle;
+      const tilt = 0.24; // Slight axial tilt
+      const x = Math.cos(lat) * Math.sin(lon);
+      const y0 = Math.sin(lat);
+      const z0 = Math.cos(lat) * Math.cos(lon);
+      const y = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+      const z = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+      return { x: cx + x * r, y: cy - y * r, z };
+    }
+
+    let t = 0;
+    function draw() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = w * 0.43;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Sphere shading
+      const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.12, cx, cy, r);
+      if (dark) {
+        grad.addColorStop(0, "#243a54");
+        grad.addColorStop(1, "#121b26");
+      } else {
+        grad.addColorStop(0, "#f4f8fc");
+        grad.addColorStop(1, "#d9e6f4");
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = dark ? "rgba(116,169,230,0.32)" : "rgba(21,63,114,0.22)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Subtle latitude & longitude graticule
+      ctx.strokeStyle = dark ? "rgba(148,184,224,0.12)" : "rgba(21,63,114,0.1)";
+      ctx.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 6) {
+          const p = project(lat, lon, r, cx, cy, rot);
+          if (p.z > 0) {
+            if (!started) {
+              ctx.moveTo(p.x, p.y);
+              started = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+      for (let lon = -180; lon < 180; lon += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -84; lat <= 84; lat += 6) {
+          const p = project(lat, lon, r, cx, cy, rot);
+          if (p.z > 0) {
+            if (!started) {
+              ctx.moveTo(p.x, p.y);
+              started = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Landmass dots
+      for (const [lat, lon] of dots) {
+        const p = project(lat, lon, r, cx, cy, rot);
+        if (p.z > 0.02) {
+          const alpha = 0.25 + 0.65 * p.z;
+          ctx.fillStyle = dark
+            ? `rgba(134, 186, 240, ${alpha.toFixed(2)})`
+            : `rgba(21, 63, 114, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8 + p.z * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Pulsing visitor pins
+      t += 0.035;
+      hubs.forEach(([lat, lon], idx) => {
+        const p = project(lat, lon, r, cx, cy, rot);
+        if (p.z > 0.08) {
+          const pulse = (Math.sin(t + idx * 1.1) + 1) * 0.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4 + pulse * 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(234, 88, 12, ${(0.12 + 0.22 * (1 - pulse)).toFixed(2)})`;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = idx === 0 ? "#dc2626" : "#ea580c";
+          ctx.fill();
+        }
+      });
+
+      if (!dragging) rot += 0.0042;
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  function updateVisitorLabels(lang) {
+    const pvLabel = $("visitor-pv-label");
+    const uvLabel = $("visitor-uv-label");
+    if (pvLabel) pvLabel.textContent = lang === "zh" ? "访问量" : "Views";
+    if (uvLabel) uvLabel.textContent = lang === "zh" ? "访客" : "Visitors";
+  }
+
   function renderAll(lang) {
     renderNavAndTitles(lang);
     renderProfile(lang);
+    initVisitorGlobe();
+    updateVisitorLabels(lang);
     renderAbout(lang);
     renderNews(lang);
     renderPubFilters(lang);

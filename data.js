@@ -13,6 +13,12 @@ window.SITE_DATA = {
   // 头像路径（将你的照片放到 assets/ 目录并修改文件名即可）
   avatar: "assets/avatar.jpg",
 
+  // 访客地球组件：默认使用内置旋转地球 + 不蒜子实时访问量；
+  // 如已在 clustrmaps.com 注册并获得 d 参数，填入 clustrmapsId 即可自动切换为 ClustrMaps 地球
+  visitorGlobe: {
+    clustrmapsId: ""
+  },
+
   // 个人基本信息
   profile: {
     zh: {
