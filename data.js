@@ -58,7 +58,7 @@ window.SITE_DATA = {
       brand: "任鹏",
       pageTitle: "任鹏 | 个人学术主页",
       nav: [
-        { id: "about", label: "关于我" },
+        { id: "about", label: "首页" },
         { id: "news", label: "动态" },
         { id: "publications", label: "发表论文" },
         { id: "experience", label: "教育与经历" },
@@ -90,7 +90,7 @@ window.SITE_DATA = {
       brand: "Peng Ren",
       pageTitle: "Peng Ren | Academic Homepage",
       nav: [
-        { id: "about", label: "About" },
+        { id: "about", label: "Home" },
         { id: "news", label: "News" },
         { id: "publications", label: "Publications" },
         { id: "experience", label: "Experience" },
