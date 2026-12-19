@@ -105,7 +105,9 @@
       heading.innerHTML = iconHtml;
       heading.append(ui.titles[id]);
     }
-    $("pub-note").textContent = ui.pubNote;
+    const pubNoteEl = $("pub-note");
+    pubNoteEl.textContent = ui.pubNote || "";
+    pubNoteEl.hidden = !ui.pubNote;
     $("copy-bibtex-btn").textContent = ui.copyBtn;
     $("footer").textContent = ui.footer;
 

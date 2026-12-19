@@ -72,7 +72,7 @@ window.SITE_DATA = {
         awards: "荣誉奖项",
         service: "学术服务"
       },
-      pubNote: "已发表 8 篇论文，以下列出全部 8 篇。",
+      pubNote: "",
       filters: [
         { key: "all", label: "全部" },
         { key: "selected", label: "代表作" },
@@ -104,7 +104,7 @@ window.SITE_DATA = {
         awards: "Honors & Awards",
         service: "Academic Service"
       },
-      pubNote: "All 8 published papers are listed below.",
+      pubNote: "",
       filters: [
         { key: "all", label: "All" },
         { key: "selected", label: "Selected" },
