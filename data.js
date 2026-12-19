@@ -210,7 +210,6 @@ window.SITE_DATA = {
     },
     {
       type: "conference",
-      selected: true,
       venueShort: "ICCV 2025",
       thumbnail: "assets/publications/semantic-alignment.svg",
       title: "Seeing the Unseen: A Semantic Alignment and Context-Aware Prompt Framework for Open-Vocabulary Camouflaged Object Segmentation",
@@ -247,7 +246,6 @@ window.SITE_DATA = {
     },
     {
       type: "journal",
-      selected: true,
       venueShort: "KBS 2024",
       thumbnail: "assets/publications/magnet.svg",
       title: "MAGNet: Multi-Scale Awareness and Global Fusion Network for RGB-D Salient Object Detection",
