@@ -185,7 +185,7 @@ window.SITE_DATA = {
       type: "journal",
       selected: true,
       venueShort: "IEEE TMM 2026",
-      thumbnail: "assets/publications/depth-fusion.svg",
+      thumbnail: "assets/publications/depth-fusion.png",
       title: "Depth-assisted Camouflaged Object Segmentation via Frequency-domain Fusion and High-order Interaction",
       venue: "IEEE Transactions on Multimedia, 2026, 28: 6865–6876.",
       links: [
@@ -197,7 +197,7 @@ window.SITE_DATA = {
       type: "conference",
       selected: true,
       venueShort: "CVPR 2026",
-      thumbnail: "assets/publications/object-binding.svg",
+      thumbnail: "assets/publications/object-binding.png",
       title: "Training-Free Open-Vocabulary Camouflaged Object Segmentation via Fine-Grained Object Binding and Adaptive Hybrid Prompt",
       venue: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2026: 24960–24969.",
       links: [
@@ -209,7 +209,7 @@ window.SITE_DATA = {
       type: "journal",
       selected: true,
       venueShort: "IEEE TMM 2026",
-      thumbnail: "assets/publications/dual-cues.svg",
+      thumbnail: "assets/publications/dual-cues.png",
       title: "Accurate Camouflaged Object Segmentation via Dual-Structural Cues Collaborative Learning",
       venue: "IEEE Transactions on Multimedia, 2026, 28: 11981–11991.",
       links: [
@@ -220,7 +220,7 @@ window.SITE_DATA = {
     {
       type: "journal",
       venueShort: "KBS 2025",
-      thumbnail: "assets/publications/esnet.svg",
+      thumbnail: "assets/publications/esnet.png",
       title: "ESNet: An Efficient Skeleton-guided Network for Camouflaged Object Detection",
       venue: "Knowledge-Based Systems, 2025, 311: 113056–113068.",
       links: [
@@ -231,7 +231,7 @@ window.SITE_DATA = {
     {
       type: "conference",
       venueShort: "ICCV 2025",
-      thumbnail: "assets/publications/semantic-alignment.svg",
+      thumbnail: "assets/publications/semantic-alignment.png",
       title: "Seeing the Unseen: A Semantic Alignment and Context-Aware Prompt Framework for Open-Vocabulary Camouflaged Object Segmentation",
       venue: "Proceedings of the IEEE/CVF International Conference on Computer Vision, 2025: 23657–23666.",
       links: [
