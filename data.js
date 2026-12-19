@@ -18,8 +18,8 @@ window.SITE_DATA = {
     zh: {
       name: "Peng Ren",
       nameSub: "",
-      role: "计算机专业博士研究生",
-      affiliation: "吉林大学 · 计算机学院",
+      role: "吉林大学博士生",
+      affiliation: "主要研究计算机视觉和深度学习",
       location: "",
       office: "",
       email: "",
@@ -29,14 +29,15 @@ window.SITE_DATA = {
       socials: [
         { icon: "github", label: "GitHub", url: "https://github.com/ROC-Star" },
         { icon: "scholar", label: "谷歌学术", url: "https://scholar.google.com/citations?user=YOUR_ID" },
-        { icon: "orcid", label: "ORCID", url: "https://orcid.org/0000-0000-0000-0000" }
+        { icon: "orcid", label: "ORCID", url: "https://orcid.org/0000-0000-0000-0000" },
+        { icon: "email", label: "renpeng24@mails.jlu.edu.cn", url: "mailto:renpeng24@mails.jlu.edu.cn" }
       ]
     },
     en: {
       name: "Peng Ren",
       nameSub: "",
-      role: "Ph.D. Student in Computer Science",
-      affiliation: "College of Computer Science and Technology, Jilin University",
+      role: "Ph.D. Student, Jilin University",
+      affiliation: "Computer Vision & Deep Learning",
       location: "",
       office: "",
       email: "",
@@ -45,7 +46,8 @@ window.SITE_DATA = {
       socials: [
         { icon: "github", label: "GitHub", url: "https://github.com/ROC-Star" },
         { icon: "scholar", label: "Google Scholar", url: "https://scholar.google.com/citations?user=YOUR_ID" },
-        { icon: "orcid", label: "ORCID", url: "https://orcid.org/0000-0000-0000-0000" }
+        { icon: "orcid", label: "ORCID", url: "https://orcid.org/0000-0000-0000-0000" },
+        { icon: "email", label: "renpeng24@mails.jlu.edu.cn", url: "mailto:renpeng24@mails.jlu.edu.cn" }
       ]
     }
   },
