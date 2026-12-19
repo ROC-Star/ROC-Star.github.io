@@ -1070,10 +1070,16 @@ a:hover {
 
 /* Footer */
 .footer {
-  text-align: left;
-  padding: 18px 0 6px;
-  margin-top: 8px;
+  width: 100%;
   border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 28px 28px;
+  text-align: left;
   font-size: 13px;
   color: var(--text-muted);
 }
