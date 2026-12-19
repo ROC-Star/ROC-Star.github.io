@@ -157,7 +157,10 @@ window.SITE_DATA = {
       thumbnail: "assets/publications/depth-fusion.svg",
       title: "Depth-assisted Camouflaged Object Segmentation via Frequency-domain Fusion and High-order Interaction",
       venue: "IEEE Transactions on Multimedia, 2026, 28: 6865–6876.",
-      links: []
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
     },
     {
       type: "conference",
@@ -165,7 +168,10 @@ window.SITE_DATA = {
       thumbnail: "assets/publications/object-binding.svg",
       title: "Training-Free Open-Vocabulary Camouflaged Object Segmentation via Fine-Grained Object Binding and Adaptive Hybrid Prompt",
       venue: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2026: 24960–24969.",
-      links: []
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
     },
     {
       type: "journal",
@@ -173,7 +179,10 @@ window.SITE_DATA = {
       thumbnail: "assets/publications/dual-cues.svg",
       title: "Accurate Camouflaged Object Segmentation via Dual-Structural Cues Collaborative Learning",
       venue: "IEEE Transactions on Multimedia, 2026, 28: 11981–11991.",
-      links: []
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
     },
     {
       type: "journal",
@@ -181,7 +190,10 @@ window.SITE_DATA = {
       thumbnail: "assets/publications/esnet.svg",
       title: "ESNet: An Efficient Skeleton-guided Network for Camouflaged Object Detection",
       venue: "Knowledge-Based Systems, 2025, 311: 113056–113068.",
-      links: []
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
     },
     {
       type: "conference",
@@ -189,7 +201,10 @@ window.SITE_DATA = {
       thumbnail: "assets/publications/semantic-alignment.svg",
       title: "Seeing the Unseen: A Semantic Alignment and Context-Aware Prompt Framework for Open-Vocabulary Camouflaged Object Segmentation",
       venue: "Proceedings of the IEEE/CVF International Conference on Computer Vision, 2025: 23657–23666.",
-      links: []
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
     },
     {
       type: "journal",
@@ -197,7 +212,10 @@ window.SITE_DATA = {
       thumbnail: "assets/publications/rgbd-saliency.svg",
       title: "Bio-inspired Two-stage Network for Efficient RGB-D Salient Object Detection",
       venue: "Neural Networks, 2025, 185: 107244–107258.",
-      links: []
+      links: [
+        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "code", label: "Code", url: "#" }
+      ]
     }
   ],
 
