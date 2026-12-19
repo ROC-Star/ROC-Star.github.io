@@ -1300,11 +1300,40 @@ a:hover {
 
 @media (max-width: 680px) {
   .topbar-inner {
-    padding: 0 14px;
+    padding: 0 12px;
+    gap: 8px;
   }
 
   .nav-links {
-    display: none;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .lang-btn {
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+
+  .footer-inner {
+    padding: 14px 16px 20px;
   }
 
   .section-card {
