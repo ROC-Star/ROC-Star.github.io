@@ -267,8 +267,8 @@
             const labelText = typeof l.label === "object" ? l.label[lang] || l.label.en || "" : l.label;
             const iconKey = l.icon || labelText.toLowerCase();
             const iconHtml = ICONS[iconKey] || "";
-            const isExternal = l.url && /^https?:\/\//.test(l.url);
-            const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+            const opensNewTab = l.url && l.url !== "#";
+            const attrs = opensNewTab ? ' target="_blank" rel="noopener noreferrer"' : "";
             return `<a class="pub-link-btn" href="${l.url || "#"}"${attrs}>${iconHtml}<span>${labelText}</span></a>`;
           })
           .join("");

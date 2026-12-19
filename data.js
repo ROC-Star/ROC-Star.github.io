@@ -189,7 +189,7 @@ window.SITE_DATA = {
       title: "Depth-assisted Camouflaged Object Segmentation via Frequency-domain Fusion and High-order Interaction",
       venue: "IEEE Transactions on Multimedia, 2026, 28: 6865–6876.",
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/F2HI_TMM2026.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     },
@@ -201,7 +201,7 @@ window.SITE_DATA = {
       title: "Training-Free Open-Vocabulary Camouflaged Object Segmentation via Fine-Grained Object Binding and Adaptive Hybrid Prompt",
       venue: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2026: 24960–24969.",
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/OVCOS_CVPR2026.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     },
@@ -213,7 +213,7 @@ window.SITE_DATA = {
       title: "Accurate Camouflaged Object Segmentation via Dual-Structural Cues Collaborative Learning",
       venue: "IEEE Transactions on Multimedia, 2026, 28: 11981–11991.",
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/DC2LNet_TMM2026.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     },
@@ -224,7 +224,7 @@ window.SITE_DATA = {
       title: "ESNet: An Efficient Skeleton-guided Network for Camouflaged Object Detection",
       venue: "Knowledge-Based Systems, 2025, 311: 113056–113068.",
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/ESNet_KBS2025.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     },
@@ -235,7 +235,7 @@ window.SITE_DATA = {
       title: "Seeing the Unseen: A Semantic Alignment and Context-Aware Prompt Framework for Open-Vocabulary Camouflaged Object Segmentation",
       venue: "Proceedings of the IEEE/CVF International Conference on Computer Vision, 2025: 23657–23666.",
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/SuCLIP_ICCV2025.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     },
@@ -246,7 +246,7 @@ window.SITE_DATA = {
       title: "Bio-inspired Two-stage Network for Efficient RGB-D Salient Object Detection",
       venue: "Neural Networks, 2025, 185: 107244–107258.",
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/BTNet_NN2025.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     },
@@ -260,7 +260,7 @@ window.SITE_DATA = {
       hot: true,
       award: { zh: "ESI 高被引论文", en: "ESI Highly Cited Paper" },
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/CATNet_TMM2024.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     },
@@ -273,7 +273,7 @@ window.SITE_DATA = {
       hot: true,
       award: { zh: "ESI 高被引论文", en: "ESI Highly Cited Paper" },
       links: [
-        { icon: "pdf", label: "PDF", url: "#" },
+        { icon: "pdf", label: "PDF", url: "assets/papers/MAGNet_KBS2024.pdf" },
         { icon: "code", label: "Code", url: "#" }
       ]
     }
