@@ -145,6 +145,9 @@ window.SITE_DATA = {
 
   news: {
     zh: [
+      { date: "2026", text: "🎉 荣获 <strong>博士研究生国家奖学金</strong>。" },
+      { date: "2026", text: "🎉 荣获 <strong>华为奖学金</strong>。" },
+      { date: "2026", text: "🎉 荣获 <strong>研究生学术业绩奖学金</strong>。" },
       { date: "2026", text: "🎉 一篇论文被 <strong>CVPR 2026</strong> 录用。" },
       { date: "2026", text: "🎉 两篇论文被 <strong>IEEE TMM 2026</strong> 录用。" },
       { date: "2025", text: "🎉 一篇论文被 <strong>ICCV 2025</strong> 录用。" },
@@ -152,6 +155,9 @@ window.SITE_DATA = {
       { date: "2024", text: "🎉 两篇论文分别被 <strong>IEEE TMM</strong> 和 <strong>Knowledge-Based Systems</strong> 录用（均入选 ESI 热点论文）。" }
     ],
     en: [
+      { date: "2026", text: "🎉 Awarded the <strong>National Scholarship for Ph.D. Students</strong>." },
+      { date: "2026", text: "🎉 Awarded the <strong>Huawei Scholarship</strong>." },
+      { date: "2026", text: "🎉 Awarded the <strong>Graduate Academic Achievement Scholarship</strong>." },
       { date: "2026", text: "🎉 One paper is accepted by <strong>CVPR 2026</strong>." },
       { date: "2026", text: "🎉 Two papers are accepted by <strong>IEEE TMM 2026</strong>." },
       { date: "2025", text: "🎉 One paper is accepted by <strong>ICCV 2025</strong>." },
