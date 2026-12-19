@@ -538,6 +538,7 @@ a:hover {
 
 .news-item {
   font-size: 14.5px;
+  font-style: italic;
   line-height: 1.65;
   color: var(--text-secondary);
 }
