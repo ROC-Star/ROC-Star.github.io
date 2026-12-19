@@ -30,6 +30,8 @@
   let currentLang = localStorage.getItem("academic_lang") || data.defaultLang || "zh";
   if (currentLang !== "zh" && currentLang !== "en") currentLang = "zh";
   let currentFilter = "all";
+  let currentYear = "all";
+  let currentSearch = "";
   const pageType = document.body.dataset.page || "home";
   const isPubPage = pageType === "publications";
   const isSubPage = pageType !== "home";
@@ -135,6 +137,14 @@
     }
     $("copy-bibtex-btn").textContent = ui.copyBtn;
     $("footer").textContent = ui.footer;
+    const backTopLabel = $("back-to-top-label");
+    if (backTopLabel) backTopLabel.textContent = ui.backToTop || "Back to top";
+
+    const searchInput = $("pub-search");
+    if (searchInput) {
+      searchInput.placeholder = ui.searchPlaceholder || "Search...";
+      searchInput.value = currentSearch;
+    }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === lang);
@@ -187,18 +197,61 @@
     });
   }
 
+  function getPubYear(pub) {
+    const match = `${pub.venueShort || ""} ${pub.venue || ""}`.match(/\b(20\d{2}|19\d{2})\b/);
+    return match ? match[1] : "";
+  }
+
+  function renderYearSelect(lang) {
+    const select = $("pub-year-select");
+    if (!select) return;
+    const years = Array.from(new Set(data.publications.map(getPubYear).filter(Boolean))).sort(
+      (a, b) => Number(b) - Number(a)
+    );
+    const allLabel = data.ui[lang].allYears || "All Years";
+    select.innerHTML = [
+      `<option value="all">${allLabel}</option>`,
+      ...years.map((y) => `<option value="${y}">${y}</option>`)
+    ].join("");
+    select.value = years.includes(currentYear) ? currentYear : "all";
+  }
+
   function matchesFilter(pub, key) {
     if (key === "all") return true;
     if (key === "selected") return pub.selected;
     return pub.type === key;
   }
 
+  function matchesSearchAndYear(pub, lang) {
+    if (currentYear !== "all" && getPubYear(pub) !== currentYear) return false;
+    const q = currentSearch.trim().toLowerCase();
+    if (!q) return true;
+    const hay = [
+      pub.title,
+      pub.venue,
+      pub.venueShort,
+      pub.authors,
+      pub.award?.[lang],
+      pub.award?.en,
+      pub.award?.zh
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(q);
+  }
+
   function renderPublications(lang) {
     const listEl = $("pub-list");
     if (!listEl) return;
     const filtered = isPubPage
-      ? data.publications.filter((pub) => matchesFilter(pub, currentFilter))
+      ? data.publications.filter((pub) => matchesFilter(pub, currentFilter) && matchesSearchAndYear(pub, lang))
       : data.publications.filter((pub) => pub.selected);
+
+    if (isPubPage && !filtered.length) {
+      listEl.innerHTML = `<p class="pub-empty">${data.ui[lang].noPubsFound || "No matching publications found."}</p>`;
+      return;
+    }
 
     listEl.innerHTML = filtered
       .map((pub, idx) => {
@@ -346,11 +399,35 @@
       }
     });
 
+    const searchInput = $("pub-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        currentSearch = searchInput.value;
+        renderPublications(currentLang);
+      });
+    }
+
+    const yearSelect = $("pub-year-select");
+    if (yearSelect) {
+      yearSelect.addEventListener("change", () => {
+        currentYear = yearSelect.value;
+        renderPublications(currentLang);
+      });
+    }
+
+    const backToTopBtn = $("back-to-top");
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
     // Highlight active section in top navbar while scrolling
     const topbar = document.querySelector(".topbar");
     const sections = Array.from(document.querySelectorAll("main section[id]"));
     const onScroll = () => {
       if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 8);
+      if (backToTopBtn) backToTopBtn.classList.toggle("visible", window.scrollY > 220);
       if (isSubPage) {
         document.querySelectorAll(".nav-link").forEach((link) => {
           link.classList.toggle("active", link.dataset.section === pageType);
@@ -419,6 +496,7 @@
     renderAbout(lang);
     renderNews(lang);
     renderPubFilters(lang);
+    renderYearSelect(lang);
     renderPublications(lang);
     renderExperience(lang);
     renderAwards(lang);

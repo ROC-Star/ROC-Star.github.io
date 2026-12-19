@@ -93,7 +93,11 @@ window.SITE_DATA = {
       ],
       copyBtn: "复制 BibTeX",
       copiedHint: "已复制到剪贴板！",
-      footer: "最后更新：2026年12月 · 基于 GitHub Pages 构建"
+      backToTop: "返回顶部",
+      searchPlaceholder: "搜索论文标题、期刊或会议...",
+      allYears: "全部年份",
+      noPubsFound: "未找到匹配的论文。",
+      footer: "© 2026 Peng Ren"
     },
     en: {
       brand: "Peng Ren",
@@ -128,7 +132,11 @@ window.SITE_DATA = {
       ],
       copyBtn: "Copy BibTeX",
       copiedHint: "Copied to clipboard!",
-      footer: "Last updated: December 2026 · Hosted on GitHub Pages"
+      backToTop: "Back to top",
+      searchPlaceholder: "Search by title, venue, or keyword...",
+      allYears: "All Years",
+      noPubsFound: "No matching publications found.",
+      footer: "© 2026 Peng Ren"
     }
   },
 

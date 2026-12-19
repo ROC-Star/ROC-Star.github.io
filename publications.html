@@ -65,6 +65,16 @@
           <h2 class="section-title" id="title-publications"></h2>
           <div class="filter-bar" id="pub-filters" role="group" aria-label="Publication filter"></div>
         </div>
+        <div class="pub-controls" id="pub-controls">
+          <div class="pub-search-wrap">
+            <svg class="pub-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="pub-search" class="pub-search-input" autocomplete="off" />
+          </div>
+          <select id="pub-year-select" class="pub-year-select" aria-label="Filter by year"></select>
+        </div>
         <div class="pub-note" id="pub-note"></div>
         <div class="pub-list" id="pub-list"></div>
       </section>
@@ -87,6 +97,13 @@
       </div>
     </div>
   </div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+    <span id="back-to-top-label">Back to top</span>
+  </button>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
