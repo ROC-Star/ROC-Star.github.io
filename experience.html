@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience | Peng Ren</title>
+  <meta name="description" content="Education and experience of Peng Ren." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="experience">
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-links" aria-label="Primary Navigation" id="nav-links"></nav>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="切换深浅色">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Layout -->
+  <div id="top" class="page-shell">
+    <!-- Left Sticky Profile Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-card">
+        <div class="avatar-wrap">
+          <img id="profile-avatar" src="assets/avatar.jpg" alt="Profile photo" class="avatar" />
+        </div>
+        <h1 class="profile-name" id="profile-name"></h1>
+        <p class="profile-name-sub" id="profile-name-sub"></p>
+        <p class="profile-role" id="profile-role"></p>
+        <p class="profile-affiliation" id="profile-affiliation"></p>
+
+        <div class="profile-meta" id="profile-meta"></div>
+
+        <div class="social-links" id="social-links"></div>
+
+        <a class="cv-btn" id="cv-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="content">
+      <section id="experience" class="card section-card">
+        <h2 class="section-title" id="title-experience"></h2>
+        <div class="timeline" id="experience-list"></div>
+      </section>
+
+      <footer class="footer" id="footer"></footer>
+    </main>
+  </div>
+
+  <!-- BibTeX Modal -->
+  <div class="modal-backdrop" id="bibtex-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">BibTeX</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <pre class="bibtex-code" id="bibtex-code"></pre>
+      <div class="modal-footer">
+        <span class="copy-hint" id="copy-hint"></span>
+        <button type="button" class="primary-btn" id="copy-bibtex-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

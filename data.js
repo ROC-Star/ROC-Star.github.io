@@ -61,11 +61,12 @@ window.SITE_DATA = {
         { id: "about", label: "首页" },
         { id: "news", label: "动态" },
         { id: "publications", label: "发表论文", href: "publications.html" },
-        { id: "experience", label: "教育与经历" },
+        { id: "experience", label: "教育与经历", href: "experience.html" },
         { id: "awards", label: "荣誉奖项" },
         { id: "service", label: "学术服务" }
       ],
       pubPageTitle: "发表论文 | 任鹏",
+      expPageTitle: "教育与经历 | 任鹏",
       allPubsLink: "查看全部论文 →",
       titles: {
         about: "关于我",
@@ -96,11 +97,12 @@ window.SITE_DATA = {
         { id: "about", label: "Home" },
         { id: "news", label: "News" },
         { id: "publications", label: "Publications", href: "publications.html" },
-        { id: "experience", label: "Experience" },
+        { id: "experience", label: "Experience", href: "experience.html" },
         { id: "awards", label: "Awards" },
         { id: "service", label: "Service" }
       ],
       pubPageTitle: "Publications | Peng Ren",
+      expPageTitle: "Experience | Peng Ren",
       allPubsLink: "View all publications →",
       titles: {
         about: "About Me",

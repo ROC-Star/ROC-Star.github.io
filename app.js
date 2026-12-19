@@ -29,7 +29,9 @@
   let currentLang = localStorage.getItem("academic_lang") || data.defaultLang || "zh";
   if (currentLang !== "zh" && currentLang !== "en") currentLang = "zh";
   let currentFilter = "all";
-  const isPubPage = document.body.dataset.page === "publications";
+  const pageType = document.body.dataset.page || "home";
+  const isPubPage = pageType === "publications";
+  const isSubPage = pageType !== "home";
 
   const $ = (id) => document.getElementById(id);
 
@@ -87,7 +89,12 @@
 
   function renderNavAndTitles(lang) {
     const ui = data.ui[lang];
-    document.title = isPubPage ? ui.pubPageTitle || ui.pageTitle : ui.pageTitle;
+    document.title =
+      pageType === "publications"
+        ? ui.pubPageTitle || ui.pageTitle
+        : pageType === "experience"
+          ? ui.expPageTitle || ui.pageTitle
+          : ui.pageTitle;
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     const navBrand = $("nav-brand");
     if (navBrand) navBrand.textContent = ui.brand;
@@ -101,12 +108,12 @@
       .map((item) => {
         const href = item.href
           ? item.href
-          : isPubPage
+          : isSubPage
             ? item.id === "about"
               ? "index.html"
               : `index.html#${item.id}`
             : `#${item.id}`;
-        const activeClass = isPubPage && item.id === "publications" ? " active" : "";
+        const activeClass = isSubPage && item.id === pageType ? " active" : "";
         return `<a class="nav-link${activeClass}" href="${href}" data-section="${item.id}">${item.label}</a>`;
       })
       .join("");
@@ -343,16 +350,18 @@
     const sections = Array.from(document.querySelectorAll("main section[id]"));
     const onScroll = () => {
       if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 8);
-      if (isPubPage) {
+      if (isSubPage) {
         document.querySelectorAll(".nav-link").forEach((link) => {
-          link.classList.toggle("active", link.dataset.section === "publications");
+          link.classList.toggle("active", link.dataset.section === pageType);
         });
         return;
       }
       const pos = window.scrollY + 120;
       let activeId = sections[0]?.id || "";
       for (const sec of sections) {
-        if (!sec.hidden && sec.id !== "publications" && sec.offsetTop <= pos) activeId = sec.id;
+        if (!sec.hidden && sec.id !== "publications" && sec.id !== "experience" && sec.offsetTop <= pos) {
+          activeId = sec.id;
+        }
       }
       document.querySelectorAll(".nav-link").forEach((link) => {
         link.classList.toggle("active", link.dataset.section === activeId);
