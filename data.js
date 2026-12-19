@@ -242,7 +242,7 @@ window.SITE_DATA = {
     {
       type: "journal",
       venueShort: "Neural Networks 2025",
-      thumbnail: "assets/publications/rgbd-saliency.svg",
+      thumbnail: "assets/publications/rgbd-saliency.png",
       title: "Bio-inspired Two-stage Network for Efficient RGB-D Salient Object Detection",
       venue: "Neural Networks, 2025, 185: 107244–107258.",
       links: [
@@ -254,7 +254,7 @@ window.SITE_DATA = {
       type: "journal",
       selected: true,
       venueShort: "IEEE TMM 2024",
-      thumbnail: "assets/publications/catnet.svg",
+      thumbnail: "assets/publications/catnet.png",
       title: "CATNet: A Cascaded and Aggregated Transformer Network for RGB-D Salient Object Detection",
       venue: "IEEE Transactions on Multimedia, 2024, 26: 2249–2262.",
       hot: true,
@@ -267,7 +267,7 @@ window.SITE_DATA = {
     {
       type: "journal",
       venueShort: "KBS 2024",
-      thumbnail: "assets/publications/magnet.svg",
+      thumbnail: "assets/publications/magnet.png",
       title: "MAGNet: Multi-Scale Awareness and Global Fusion Network for RGB-D Salient Object Detection",
       venue: "Knowledge-Based Systems, 2024, 299: 112126.",
       hot: true,
