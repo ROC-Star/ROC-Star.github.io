@@ -88,7 +88,8 @@
     const ui = data.ui[lang];
     document.title = ui.pageTitle;
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    $("nav-brand").textContent = ui.brand;
+    const navBrand = $("nav-brand");
+    if (navBrand) navBrand.textContent = ui.brand;
 
     for (const id of ["news", "experience", "awards", "service"]) {
       $(id).hidden = !data[id][lang].length;
@@ -124,7 +125,7 @@
     $("news-list").innerHTML = data.news[lang]
       .map(
         (n) =>
-          `<li class="news-item"><span class="news-date">${calendarIcon}${n.date}</span><span class="news-text">${n.text}</span></li>`
+          `<li class="news-item"><span class="news-date">${n.date}</span><span class="news-text">${n.text}</span></li>`
       )
       .join("");
   }

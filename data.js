@@ -137,16 +137,18 @@ window.SITE_DATA = {
 
   news: {
     zh: [
-      { date: "2026", text: "关于免训练开放词汇伪装目标分割的论文发表于 <strong>CVPR</strong>。" },
-      { date: "2026", text: "两篇伪装目标分割论文发表于 <strong>IEEE TMM</strong>，分别研究深度信息辅助分割和双结构线索协同学习。" },
-      { date: "2025", text: "开放词汇伪装目标分割论文《Seeing the Unseen》发表于 <strong>ICCV</strong>。" },
-      { date: "2025", text: "伪装目标检测和 RGB-D 显著性目标检测的研究成果分别发表于 <strong>Knowledge-Based Systems</strong> 和 <strong>Neural Networks</strong>。" }
+      { date: "2026", text: "🎉 一篇论文被 <strong>CVPR 2026</strong> 录用。" },
+      { date: "2026", text: "🎉 两篇论文被 <strong>IEEE TMM 2026</strong> 录用。" },
+      { date: "2025", text: "🎉 一篇论文被 <strong>ICCV 2025</strong> 录用。" },
+      { date: "2025", text: "🎉 两篇论文分别被 <strong>Knowledge-Based Systems</strong> 和 <strong>Neural Networks</strong> 录用。" },
+      { date: "2024", text: "🎉 两篇论文分别被 <strong>IEEE TMM</strong> 和 <strong>Knowledge-Based Systems</strong> 录用（均入选 ESI 热点论文）。" }
     ],
     en: [
-      { date: "2026", text: "My paper on training-free open-vocabulary camouflaged object segmentation appeared at <strong>CVPR</strong>." },
-      { date: "2026", text: "<strong>IEEE TMM</strong> published two of my papers on camouflaged object segmentation, one on depth cues and the other on learning from dual structural cues." },
-      { date: "2025", text: "“Seeing the Unseen,” my paper on open-vocabulary camouflaged object segmentation, appeared at <strong>ICCV</strong>." },
-      { date: "2025", text: "My papers on camouflaged object detection and RGB-D salient object detection appeared in <strong>Knowledge-Based Systems</strong> and <strong>Neural Networks</strong>, respectively." }
+      { date: "2026", text: "🎉 One paper is accepted by <strong>CVPR 2026</strong>." },
+      { date: "2026", text: "🎉 Two papers are accepted by <strong>IEEE TMM 2026</strong>." },
+      { date: "2025", text: "🎉 One paper is accepted by <strong>ICCV 2025</strong>." },
+      { date: "2025", text: "🎉 Two papers are accepted by <strong>Knowledge-Based Systems</strong> and <strong>Neural Networks</strong>." },
+      { date: "2024", text: "🎉 Two papers are accepted by <strong>IEEE TMM</strong> and <strong>Knowledge-Based Systems</strong> (both selected as ESI Hot Papers)." }
     ]
   },
 
