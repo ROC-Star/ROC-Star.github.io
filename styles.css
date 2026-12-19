@@ -431,32 +431,14 @@ a:hover {
   transform: translateY(-1px);
 }
 
-/* Visitor Globe Widget */
+/* Visitor Counter */
 .visitor-widget {
-  margin-top: 20px;
-  padding-top: 18px;
+  margin-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-}
-
-.visitor-globe-box {
-  width: 136px;
-  height: 136px;
-}
-
-.visitor-globe-canvas {
-  width: 136px;
-  height: 136px;
-  display: block;
-  cursor: grab;
-  touch-action: none;
-}
-
-.visitor-globe-canvas:active {
-  cursor: grabbing;
 }
 
 .visitor-stats {
